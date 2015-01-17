@@ -13,7 +13,7 @@ _When you design your MQTT topics for controlling your IR equipment, think "high
 
 _Create a MQTT topic for what you want to watch, television, DVD player, satellite box, Playstation etc. and let a Lua script figure out all the little nitty gritty details on which equipment should be set to what input._
 
-_If you have a lot off channels, create a MQTT topic for what channel you want to see, "Disney Channel", "Discover Channel", etc. and let the Lua script figure out what channel number on which box must be activated, and what inputs on which receiver must be selected._
+_If you have a lot off channels, create a MQTT topic for what channel you want to see, "Disney Channel", "Discover Channel", etc., and let the Lua script figure out what channel number on which box must be activated, and what inputs on which receiver must be selected._
 
 _Think "big"! :-)_
  
