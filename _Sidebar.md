@@ -10,5 +10,5 @@
 * Planned modules:
     * **open**DHANA-logger
     * **open**DHANA-serial
-    * ...
-
+    * …
+* Create your own **open**DHANA modules
