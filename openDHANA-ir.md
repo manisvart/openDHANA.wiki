@@ -164,42 +164,42 @@ Here is an example Lua script:
 function set_scene(scene)
     if scene == "off" then
         openDHANA_send_ir("standby", "Yamaha receiver")
-        openDHANA_send_irsend_ir("power off", "Samsung TV")
+        openDHANA_send_ir("power off", "Samsung TV")
        `end
     
     if scene == "tv" then
-        openDHANA_send_irsend_ir("power on", "Yamaha receiver")
-        openDHANA_send_irsend_ir("hdmi1", "Yamaha receiver")
-        openDHANA_send_irsend_ir("power on", "Samsung TV")
-        openDHANA_send_irsend_ir("hdmi1", "Samsung TV")
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("hdmi1", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
         end
     
     if scene == "ps3" then
-        openDHANA_send_irsend_ir("power on", "Yamaha receiver")
-        openDHANA_send_irsend_ir("hdmi4", "Yamaha receiver")
-        openDHANA_send_irsend_ir("power on", "Samsung TV")
-        openDHANA_send_irsend_ir("hdmi1", "Samsung TV")
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("hdmi4", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
         end
     
     if scene == "ps2" then
-        openDHANA_send_irsend_ir("power on", "Yamaha receiver")
-        openDHANA_send_irsend_ir("av5", "Yamaha receiver")
-        openDHANA_send_irsend_ir("power on", "Samsung TV")
-        openDHANA_send_irsend_ir("hdmi1", "Samsung TV")
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("av5", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
         end
     
     if scene == "ps1" then
-        openDHANA_send_irsend_ir("power on", "Yamaha receiver")
-        openDHANA_send_irsend_ir("av6", "Yamaha receiver")
-        openDHANA_send_irsend_ir("power on", "Samsung TV")
-        openDHANA_send_irsend_ir("hdmi1", "Samsung TV")
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("av6", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
         end
     
     if scene == "atv" then
-        openDHANA_send_irsend_ir("power on", "Yamaha receiver")
-        openDHANA_send_irsend_ir("hdmi3", "Yamaha receiver")
-        openDHANA_send_irsend_ir("power on", "Samsung TV")
-        openDHANA_send_irsend_ir("hdmi1", "Samsung TV")
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("hdmi3", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
         end
     end
 ```
