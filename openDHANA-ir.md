@@ -1,3 +1,5 @@
+![openDHANA logotype](https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png)
+
 # About
 
 The **open**DHANA-ir module lets you control [IR](http://en.wikipedia.org/wiki/Remote_control) equipment from your MQTT network.
@@ -88,7 +90,7 @@ Empty lines and lines beginning with `#`, `;` or `//` in options and configurati
 
   Example: `equipment="Yamaha RX-V767"`
 
-# File monitor
+#### File monitor
 
 The module will monitor its `.devices` file and if it changes it will:
 
@@ -99,63 +101,50 @@ The module will monitor its `.devices` file and if it changes it will:
 
 ### `.ircommands`
 
-* __Description__
-    *   Contains the IR commands that are sent to your IR equipment.
-        <p/>
-
 * __Default path__
     *   `/etc/openDHANA/ir/openDHANA-ir.ircommands`
-        <p/>
+
+* __Description__
+    *   Contains the IR commands that are sent to your IR equipment.
 
 * __Supported commands__
     *   `ir_command`
-        <p/>
 
-* __Command options__
-    * __`ir_command`__
+#### `ir_command`
 
-        * `equipment` - a string.
+* __Configuration line__
+    * `ir_command equipment="Yamaha RX-V767" command="power on" type=sendir ir="1,341,170,21,21,21,6..."`
 
-            The descriptive name for your equipment. It must be the same as the
-            `equipment` option in `ir_devices_file`.
+* `equipment` - a string.
 
-            Example: `equipment="Yamaha RX-V767"`
+  The descriptive name for your equipment. It must be the same as the `equipment` option in `ir_devices_file`.
 
-        * `command` - a string.
+  Example: `equipment="Yamaha RX-V767"`
 
-            The name for this IR command. It is used in the Lua scripts that
-            sends IR commands.
+* `command` - a string.
 
-            Example: `command="power on"`
+  The name for this IR command. It is used in the Lua scripts that sends IR commands.
 
-        * `type` - `hex` or `sendir`.
+  Example: `command="power on"`
 
-            The format of the IR command. 
-            <b><font color="red">o</font>pen</b>DHANA-<b>ir</b>
-            will automatically convert between the formats before sending it to
-            the IR sender.
+* `type` - `hex` or `sendir`.
 
-            Example: `type=hex`
+   The format of the IR command. **open**DHANA-ir will automatically convert between the formats before sending it to the IR sender.
 
-        * `ir` - a string.
+   Example: `type=hex`
 
-            The IR code in hex or sendir format.
+* `ir` - a string.
 
-            Example: `ir="0000 006D 0000 0022 00AB 00AB 0015 003F 0015 ..."` or
-            `ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,..."`
+  The IR code in hex or sendir format.
 
-        A complete line example (the IR code is shortened):
+  Example: `ir="0000 006D 0000 0022 00AB 00AB 0015 003F 0015 ..."` or `ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,..."`
 
-        `ir_command equipment="Yamaha RX-V767" command="power on" type=sendir ir="1,341,170,21,21,21,6..."`
-
+#### File monitor
 
 The module will monitor its `.ircommands` file and if it changes it will:
 
 1. reread the file
 1. use the new IR codes when transmitting
-
-
-&nbsp;
 
 # Sample Lua script
 ---
