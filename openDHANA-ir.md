@@ -1,0 +1,237 @@
+# About
+
+The **open**DHANA-ir module lets you control [IR](http://en.wikipedia.org/wiki/Remote_control) equipment from your MQTT network.
+
+It supports the following IR senders:
+
+* [Global Caché iTach](http://www.globalcache.com/products/itach/)
+* …more to come.
+
+## Configuration files
+
+Empty lines and lines beginning with `#`, `;` or `//` in options and configuration files are ignored.
+
+### `.options`
+
+* __Default path__
+    *   `/etc/openDHANA/ir/openDHANA-ir.options`
+
+* __Description__
+    * **open**DHANA-ir supports the normal **open**DHANA-mqtt options and adds the following options:
+        * `ir_devices_file` - specifies the path to the file that defines your IR senders, and your IR controlled equipment.
+        * `ir_ircommands_file` - specifies the path to the file that contains the IR commands for your equipment.
+        * `ir_lua_directory` - specifies the path to the **directory** that contains your Lua scripts for the **open**DHANA-ir module.
+
+
+
+### `.devices`
+
+* __Default path__
+    *   `/etc/openDHANA/ir/openDHANA-ir.devices`
+
+* __Description__
+    *   Contains the definitions of the IR senders and your IR equipment.
+
+* __Supported commands__
+    *   `itach`
+    *   `device`
+
+#### `itach`
+
+* __Configuration line__
+    * `itach name="upstairs" address="upstairs-itach-1.opendhana.se" port="4998"`
+
+* `name` - a string.
+
+  The descriptive name for your iTach. It must be the same as the `itach` option in the `device` command.
+
+  Example: `name="upstairs"`
+
+* `address` - a string.
+
+  The host name or IP address for this iTach.
+
+  Example: `address="upstairs-itach-1.opendhana.se"`
+
+* `port` - a string.
+
+  The TCP/IP port of the iTach. This is always `4998`.
+
+  Example: `port="4998"`
+
+#### `device`
+
+* __Configuration line__
+    * `device name="Yamaha receiver" itach="upstairs" ir_port="1:2" equipment="Yamaha RX-V767"`
+
+* `name` - a string.
+
+  The descriptive name for your equipment. It is used in the Lua scripts that sends the IR commands.
+
+  Example: `name="Yamaha receiver"`
+
+* `itach` - a string.
+
+  The name of the iTach that should send the IR command to this device. It must be the same as one of the `name` fields in the `itach` command.
+
+  Example: `itach="upstairs"`
+
+* `ir_port` - `"1:1"`, `"1:2"` or `"1:3"`
+
+  The IR port on the iTach should send the IR command to the device.
+
+  Example: `ir_port="1:2"`
+
+* `equipment` - a string.
+
+  The kind of equipment that this device is. It must match the `equipment` field in the `.ircommands` file.
+
+  Example: `equipment="Yamaha RX-V767"`
+
+# File monitor
+
+The module will monitor its `.devices` file and if it changes it will:
+
+1. disconnect the IR senders
+1. reread the file
+1. and reconnect the new IR senders
+
+
+### `.ircommands`
+
+* __Description__
+    *   Contains the IR commands that are sent to your IR equipment.
+        <p/>
+
+* __Default path__
+    *   `/etc/openDHANA/ir/openDHANA-ir.ircommands`
+        <p/>
+
+* __Supported commands__
+    *   `ir_command`
+        <p/>
+
+* __Command options__
+    * __`ir_command`__
+
+        * `equipment` - a string.
+
+            The descriptive name for your equipment. It must be the same as the
+            `equipment` option in `ir_devices_file`.
+
+            Example: `equipment="Yamaha RX-V767"`
+
+        * `command` - a string.
+
+            The name for this IR command. It is used in the Lua scripts that
+            sends IR commands.
+
+            Example: `command="power on"`
+
+        * `type` - `hex` or `sendir`.
+
+            The format of the IR command. 
+            <b><font color="red">o</font>pen</b>DHANA-<b>ir</b>
+            will automatically convert between the formats before sending it to
+            the IR sender.
+
+            Example: `type=hex`
+
+        * `ir` - a string.
+
+            The IR code in hex or sendir format.
+
+            Example: `ir="0000 006D 0000 0022 00AB 00AB 0015 003F 0015 ..."` or
+            `ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,..."`
+
+        A complete line example (the IR code is shortened):
+
+        `ir_command equipment="Yamaha RX-V767" command="power on" type=sendir ir="1,341,170,21,21,21,6..."`
+
+
+The module will monitor its `.ircommands` file and if it changes it will:
+
+1. reread the file
+1. use the new IR codes when transmitting
+
+
+&nbsp;
+
+# Sample Lua script
+---
+
+All Lua scripts exists in the directory specified by `ir_lua_directory` and
+must have an extension of `.lua`. The default directory is
+`/etc/openDHANA/ir/lua/`.
+
+Keep your Lua scripts short and simple. If you find yourself writing long and
+complicated scripts, it might be time to write a new
+<b><font color="red">o</font>pen</b>DHANA
+module.
+
+Keep each separate script in a `.lua`file of its own.
+
+Here is an example Lua script:
+
+{% highlight lua %}
+function set_scene(scene)
+    if scene == "off" then
+        send_ir("standby", "Yamaha receiver")
+        send_ir("power off", "Samsung TV")
+        end
+    
+    if scene == "tv" then
+        send_ir("power on", "Yamaha receiver")
+        send_ir("hdmi1", "Yamaha receiver")
+        send_ir("power on", "Samsung TV")
+        send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "ps3" then
+        send_ir("power on", "Yamaha receiver")
+        send_ir("hdmi4", "Yamaha receiver")
+        send_ir("power on", "Samsung TV")
+        send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "ps2" then
+        send_ir("power on", "Yamaha receiver")
+        send_ir("av5", "Yamaha receiver")
+        send_ir("power on", "Samsung TV")
+        send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "ps1" then
+        send_ir("power on", "Yamaha receiver")
+        send_ir("av6", "Yamaha receiver")
+        send_ir("power on", "Samsung TV")
+        send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "atv" then
+        send_ir("power on", "Yamaha receiver")
+        send_ir("hdmi3", "Yamaha receiver")
+        send_ir("power on", "Samsung TV")
+        send_ir("hdmi1", "Samsung TV")
+        end
+    end
+{% endhighlight %}
+
+How does the function `set_scene` gets called? It's the `internal_topic`
+of a subscribe line in the `.mqttmap` file.
+
+{% highlight cfg  %}
+subscribe mqtt_topic="sweden/stockholm/homecinema/scene" internal_topic="set_scens" qos=2
+{% endhighlight %}
+
+When a MQTT message is published to the `sweden/stockholm/homecinema/scene`
+topic, the `set_scene` function will be called by
+<b><font color="red">o</font>pen</b>DHANA-<b>ir</b>
+with the MQTT message as a parameter.
+
+
+The module will monitor the `ir_lua_directory` directory and if it changes it will:
+
+1. start any new scripts
+1. stop any deleted scripts
+1. restart any modified scripts
