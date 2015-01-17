@@ -1,1 +1,19 @@
-Welcome to the openDHANA wiki!
+Welcome to the **open**DHANA wiki!
+
+**open**DHANA is an open system for home automation and home cinema control.
+
+The acronym stands for:
+
+* **open** - as in open source.
+* **Distributed** - you can have one or more **open**DHANA nodes with one or more **open**DHANA modules running on each node, in your house or across the country, or the globe. A node can be any Linux computer including the Raspberry PI.
+* **Home** - the **open**DHANA modules focuses on common home automation and home cinema tasks.
+* **Automation** - **open**DHANA uses [Lua scripting](http://www.lua.org) in selected modules and integrates it with the modules basic drivers and the MQTT network.
+* **Network** - **open**DHANA speaks [MQTT](http://mqtt.org) between the **open**DHANA modules and other MQTT compatible system such as [openHAB](http://www.openhab.org), [Domoticz](http://www.domoticz.com), [Arduino](http://www.arduino.cc) and many more. **open**DHANA can work as a system of its own or can complement other systems.
+* **Architecture** - the entire **open**DHANA architecture focuses on small, independent, building blocks that combined creates a reliable, competent and adaptable system.
+
+**open**DHANA stands on the shoulder of giants. Without their excellent work, **open**DHANA wouldn't exist:
+
+* [OpenZWave](http://openzwave.com)
+* [Mosquitto](http://mosquitto.org)
+* [Lua](http://www.lua.org)
+* [libwebsockets](https://libwebsockets.org/trac/libwebsockets)
