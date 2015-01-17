@@ -9,6 +9,16 @@ It supports the following IR senders:
 * [Global Caché iTach](http://www.globalcache.com/products/itach/)
 * …more to come.
 
+_When you design your MQTT topics for controlling your IR equipment, think "high level". Don't create a MQTT topic for every button you have on your manual IR remotes, instead think scenes._
+
+_Create a MQTT topic for what you want to watch, television, DVD player, satellite box, Playstation etc. and let a Lua script figure out all the little nitty gritty details on which equipment should be set to what input._
+
+_If you have a lot off channels, create a MQTT topic for what channel you want to see, "Disney Channel", "Discover Channel", etc. and let the Lua script figure out what channel number on which box must be activated, and what inputs on which receiver must be selected._
+
+_Think "big"! :-)_
+ 
+
+
 ## Configuration files
 
 Empty lines and lines beginning with `#`, `;` or `//` in options and configuration files are ignored.
