@@ -1,3 +1,5 @@
+![openDHANA logotype](https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png)
+
 Welcome to the **open**DHANA wiki!
 
 **open**DHANA is an open system for home automation and home cinema control.
