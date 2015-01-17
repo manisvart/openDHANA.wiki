@@ -1,3 +1,5 @@
+![openDHANA logotype](https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png)
+
 The architecture of **open**DHANA is based on small modules doing very specific task, but interconnected they create a large system.
 
 The communication between the **open**DHANA modules are done through the [MQTT](http://mqtt.org)-protocol
