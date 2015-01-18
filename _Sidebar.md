@@ -4,7 +4,7 @@
     * **open**DHANA-mqtt
     * [**open**DHANA-ir](https://github.com/manisvart/openDHANA/wiki/openDHANA-ir)
     * **open**DHANA-ozw
-    * **open**DHANA-scriptor
+    * [**open**DHANA-scriptor](https://github.com/manisvart/openDHANA/wiki/openDHANA-scriptor)
 * Modules in development:
     * **open**DHANA-visual
 * Planned modules:
