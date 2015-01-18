@@ -7,7 +7,7 @@ The openDHANA-ozw module lets you control "Z-Wave":http://www.z-wave.com equipme
 
 h2. Advice
 
-Z-Wave is a technology that takes time to learn and get comfortable with. Please take a tour through the Z-Wave pages.
+Z-Wave is a technology that takes time to learn and get comfortable with. Please take a tour through the "Z-Wave pages":https://github.com/manisvart/openDHANA/wiki/About-Z-Wave.
 
 h1. Configuration files
 
@@ -24,8 +24,8 @@ openDHANA-ozw supports the normal "openDHANA-mqtt options":https://github.com/ma
 | *@ozw_port@* | The port that the Z-Wave PC controller is connected to. | a string | @"/dev/ttyUSB0"@ |
 | *@ozw_port_type@* | Specifies the type of port that @ozw_port@ is. | a string | _nothing_ |
 | *@ozw_debug@* | Display debug information related to openDHANA-ozw.| @true@ or @false@ | @false@ |
-| *@ozw_ignore_duplicate_messages@* | Ignore duplicate messages for the Z-Wave network. Read more on the Z-Wave pages. | @true@ or @false@ | @false@ |
-| *@ozw_message_gate@* | Don't send messages to the Z-Wave network until its initialization has reach a defined stage. Read more on the Z-Wave pages. | @none@, @awake_nodes@ or @all_nodes@ | @awake_nodes@ |
+| *@ozw_ignore_duplicate_messages@* | Ignore duplicate messages for the Z-Wave network. Read more on the "Z-Wave pages":https://github.com/manisvart/openDHANA/wiki/About-Z-Wave. | @true@ or @false@ | @false@ |
+| *@ozw_message_gate@* | Don't send messages to the Z-Wave network until its initialization has reach a defined stage. Read more on the "Z-Wave pages":https://github.com/manisvart/openDHANA/wiki/About-Z-Wave. | @none@, @awake_nodes@ or @all_nodes@ | @awake_nodes@ |
 | *@ozw_user_path@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | @"/etc/openDHANA/ozw/"@ |
 | *@ozw_config_path@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | @"/usr/local/etc/openzwave/"@ |
 | *@ozw_logging@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @false@ |
@@ -68,3 +68,7 @@ The module will monitor its @.mqttmap@ file and if it changes it will:
 # unsubscribe to the old MQTT topics
 # reread the file
 # subscribe to the new MQTT topics
+
+h1. internal_topic
+
+The modules expects a specific format of the internal_message:
