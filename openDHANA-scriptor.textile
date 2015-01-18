@@ -2,18 +2,12 @@
 
 h1. About
 
-The openDHANA-scriptor module lets you control "IR":http://en.wikipedia.org/wiki/Remote_control equipment from your MQTT network.
-
-It supports the following IR senders:
-
-* "Global Caché iTach":http://www.globalcache.com/products/itach/
-* … more to come.
+The openDHANA-scriptor module lets you write "Lua":http://www.lua.org scripts to control your MQTT network.
 
 h2. Advice
 
-When you design your MQTT topics for controlling your IR equipment, think "high level". Don't create a MQTT topic for every button you have on your manual IR remotes, instead think scenes:
-* Create a MQTT topic for what you want to watch, television, DVD player, satellite box, Playstation etc. and let a Lua script figure out all the little nitty gritty details on which equipment should be set to what input.
-* If you have a lot off channels, create a MQTT topic for what channel you want to see, "Disney Channel", "Discover Channel", etc., and let the Lua script figure out what channel number on which box must be activated, and what inputs on which receiver must be selected.
+* Keep your Lua scripts short and simple. If you find yourself writing long and complicated scripts, it might be time to write a new openDHANA module.
+* Keep each separate script in a @.lua@ file of its own.
 
 h1. Configuration files
 
