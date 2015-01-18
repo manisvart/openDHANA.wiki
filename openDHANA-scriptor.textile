@@ -21,11 +21,11 @@ Default path: @/etc/openDHANA/scriptor/openDHANA-scriptor.options@
 
 openDHANA-scriptor supports the normal "openDHANA-mqtt options":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#options-file and adds the following options:
 
-| *@scriptor_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-scriptor module.|
+|. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| *@scriptor_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-scriptor module.| a string | @/etc/openDHANA/scriptor/lua/@ |
+| *@mqtt_map_file@* | the path to the file containing the MQTT topics to internal topics map.| a string | @/etc/openDHANA/scriptor/openDHANA-scriptor.mqtt@ |
 
 h2. @.mqttmap@ file
-
-The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/scriptor/openDHANA-scriptor.mqtt@.
 
 The valid options for the standard @.mqttmap@ file is documented "here":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#mqttmap-file.
 
@@ -39,7 +39,7 @@ The module will monitor its @.mqttmap@ file and if it changes it will:
 
 h1. Lua scripts
 
-This module uses Lua scripts to enhance its functionality. All Lua scripts exists in the *directory* specified by option @scriptor_lua_directory@ and must have an extension of @.lua@. The default path for @ir_lua_directory@ is: @/etc/openDHANA/scriptor/lua/@.
+This module uses Lua scripts to enhance its functionality. All Lua scripts exists in the *directory* specified by option @scriptor_lua_directory@ and must have an extension of @.lua@. 
 
 h2. Example
 
