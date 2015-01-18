@@ -19,7 +19,7 @@ The generic openDHANA options from the openDHANA-mqtt modules must be specified 
 | *@mqtt_host@* | see the documentation for *"mosquitto_connect":http://mosquitto.org/api/files/mosquitto-h.html#mosquitto_connect* for the meaning of this option.| a string| @"localhost"@ |
 | *@mqtt_keepalive@* | see the documentation for *"mosquitto_connect":http://mosquitto.org/api/files/mosquitto-h.html#mosquitto_connect* for the meaning of this option.| an integer| @60@ |
 | *@mqtt_log_file@* | the path to the file where error, warning and info messages are logged. Required if running as a daemon.| a string | _nothing_ |
-| *@mqtt_map_file@* | the path to the file containing the MQTT topics to internal topics map.| a string | _nothing_ |
+| *@mqtt_map_file@* | the path to the file containing the MQTT topics to internal topics map.| a string | _module specific_ |
 | *@mqtt_port@* | see the documentation for *"mosquitto_connect":http://mosquitto.org/api/files/mosquitto-h.html#mosquitto_connect* for the meaning of this option.| an integer| @1883@ |
 
 
