@@ -1,0 +1,8 @@
+I'm no expert on Z-Wave, but this what I've learned so far. Please correct me if I'm wrong.
+
+* Z-Wave is a radio based network with an range about 30 meters (100 feet). Walls and other obstructions will lower this range.
+* Z-Wave equipment who can't talk directly to the controller will talk to other Z-Wave devices who will route messages to the controller. This will slow down the message delivery to "routed" nodes.
+* When the Z-Wave is starting up or performing a "network heal", almost all its capacity will be devoted to that, and message delivery will be *very* slow. openDHANA has a "message gate" functionality to hold back and queue messages until the network is initialized.
+* In larger Z-Wave networks a "network heal" or using the @ozw_perform_return_routes@ at startup can take a "long time":http://wiki.micasaverde.com/index.php/ZWave_Debugging.
+* When you install new nodes. Start them an associate the to the controller in there final place. Don't move devices around. They'll lose track of their neighbors.
+
