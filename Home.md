@@ -13,7 +13,7 @@ The acronym stands for:
 * **Network** - **open**DHANA speaks [MQTT](http://mqtt.org) between the **open**DHANA modules and other MQTT compatible system such as [openHAB](http://www.openhab.org), [Domoticz](http://www.domoticz.com), [Arduino](http://www.arduino.cc) and many more. **open**DHANA can work as a system of its own or can complement other systems.
 * **Architecture** - the entire **open**DHANA architecture focuses on small, independent, building blocks that combined creates a reliable, competent and adaptable system.
 
-**open**DHANA is still in its early stages, and is far from finished or feature complete. There are only a few modules right now, but more is coming.
+**open**DHANA is still in its early stages, and is far from finished or feature complete. There are only a few modules right now, but more are coming.
 
 **open**DHANA stands on the shoulder of giants. Without their excellent work, **open**DHANA wouldn't exist:
 
