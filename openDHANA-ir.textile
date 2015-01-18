@@ -104,26 +104,25 @@ The module will monitor its @.ircommands@ file and if it changes it will:
 # reread the file
 # use the new IR codes when transmitting
 
-# Lua scripts
+h1. Lua scripts
 
-* __Default path__
-    *   `/etc/openDHANA/ir/lua/`.
+This module uses Lua scripts to enhance its functionality. All Lua scripts exists in the *directory* specified by option @ir_lua_directory@ and must have an extension of @.lua@. The default path for @ir_lua_directory@ is: @/etc/openDHANA/ir/lua/@.
 
-* __Description__
-All Lua scripts exists in the **directory** specified by `ir_lua_directory` and must have an extension of `.lua`. 
+h2. Advice
 
-Keep your Lua scripts short and simple. If you find yourself writing long and complicated scripts, it might be time to write a new **open**DHANA module.
+* Keep your Lua scripts short and simple. If you find yourself writing long and complicated scripts, it might be time to write a new openDHANA module.
+* Keep each separate script in a @.lua@ file of its own.
 
-Keep each separate script in a `.lua`file of its own.
+h2.Example
 
-Here is an example Lua script:
+Here is an example Lua script that will listen for messages on the @set_scene@ *internal_topic* which is defined i the @.mqttmap@ file. It will send IR commands to turn the power on and off, and to change the input channels of different equipment to route the picture an sound to the television set. 
 
 ```lua
 function set_scene(scene)
     if scene == "off" then
         openDHANA_send_ir("standby", "Yamaha receiver")
         openDHANA_send_ir("power off", "Samsung TV")
-       `end
+       end
     
     if scene == "tv" then
         openDHANA_send_ir("power on", "Yamaha receiver")
@@ -162,19 +161,18 @@ function set_scene(scene)
     end
 ```
 
-How does the function `set_scene` gets called? It's the `internal_topic`
-of a subscribe line in the `.mqttmap` file.
+How does the function @set_scene@ get called? It's the @internal_topic@ of a subscribe line in the @.mqttmap@ file.
 
 ```cfg
-subscribe mqtt_topic="sweden/stockholm/homecinema/scene" internal_topic="set_scens" qos=2
+subscribe mqtt_topic="sweden/stockholm/homecinema/scene" internal_topic="set_scene" qos=2
 ```
 
-When a MQTT message is published to the `sweden/stockholm/homecinema/scene` topic, the `set_scene` function will be called by **open**DHANA-ir with the MQTT message as a parameter.
+When a MQTT message is published to the @sweden/stockholm/homecinema/scene@ MQTT topic, the @set_scene@ function will be called by the module with the MQTT message as a parameter.
 
-## File monitor
+h2. File monitor
 
-The module will monitor the `ir_lua_directory` directory and if it changes it will:
+The module will monitor the @ir_lua_directory@ directory and if it changes it will:
 
-1. start any new scripts
-1. stop any deleted scripts
-1. restart any modified scripts
+# start any new scripts
+# stop any deleted scripts
+# restart any modified scripts
