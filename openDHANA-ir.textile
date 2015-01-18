@@ -29,6 +29,22 @@ openDHANA-ir supports the normal openDHANA-mqtt options and adds the following o
 | *@ir_ircommands_file@* | specifies the path to the file that contains the IR commands for your equipment.|
 | *@ir_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-ir module.|
 
+
+h2. @.mqttmap@ file
+
+The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/ir/openDHANA-ir.mqtt@.
+
+The valid options for the standard @.mqttmap@ file is documented here.
+
+h2. File monitor
+
+The module will monitor its @.mqttmap@ file and if it changes it will:
+
+# unsubscribe to the old MQTT topics
+# reread the file
+# subscribe to the new MQTT topics
+
+
 h2. @.devices@ file
 
 Contains the definitions of the IR senders and your IR equipment.
