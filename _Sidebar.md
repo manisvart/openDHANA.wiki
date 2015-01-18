@@ -1,7 +1,7 @@
 * [About](https://github.com/manisvart/openDHANA/wiki)
 * [Architecture](https://github.com/manisvart/openDHANA/wiki/openDHANA-architecture)
 * Available modules:
-    * **open**DHANA-mqtt
+    * [**open**DHANA-mqtt](https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt)
     * [**open**DHANA-ir](https://github.com/manisvart/openDHANA/wiki/openDHANA-ir)
     * **open**DHANA-ozw
     * [**open**DHANA-scriptor](https://github.com/manisvart/openDHANA/wiki/openDHANA-scriptor)
