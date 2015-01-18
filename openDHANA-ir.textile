@@ -51,7 +51,7 @@ Example:
 
 
 
-h2. @ device@ command
+h2. @device@ command
 
 | *@itach@* |\3. Configure a device that is to be controlled by this module. Specify one configuration line for each device to be controlled.
 Example:
@@ -113,7 +113,7 @@ h2. Advice
 * Keep your Lua scripts short and simple. If you find yourself writing long and complicated scripts, it might be time to write a new openDHANA module.
 * Keep each separate script in a @.lua@ file of its own.
 
-h2.Example
+h2. Example
 
 Here is an example Lua script that will listen for messages on the @set_scene@ *internal_topic* which is defined i the @.mqttmap@ file. It will send IR commands to turn the power on and off, and to change the input channels of different equipment to route the picture an sound to the television set. 
 
