@@ -23,7 +23,7 @@ h2. @.options@ file
 
 Default path: @/etc/openDHANA/ir/openDHANA-ir.options@
 
-openDHANA-ir supports the normal openDHANA-mqtt options and adds the following options:
+openDHANA-ir supports the normal "openDHANA-mqtt options":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#options-file and adds the following options:
 
 |*@ir_devices_file@* | specifies the path to the file that defines your IR senders, and your IR controlled equipment.|
 | *@ir_ircommands_file@* | specifies the path to the file that contains the IR commands for your equipment.|
