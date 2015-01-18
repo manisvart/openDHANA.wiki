@@ -15,6 +15,14 @@ Empty lines and lines beginning with `#`, `;` or `//` in options and configurati
 
 openDHANA-scriptor doesn't have any specific configuration files apart from the standard @.mqttmap@ file.
 
+h2. @.options@ file
+
+Default path: @/etc/openDHANA/scriptor/openDHANA-scriptor.options@
+
+openDHANA-ir supports the normal openDHANA-mqtt options and adds the following options:
+
+| *@scriptor_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-ir module.|
+
 h2. @.mqttmap@ file
 
 The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/scriptor/openDHANA-scriptor.mqtt@.
@@ -31,62 +39,99 @@ The module will monitor its @.mqttmap@ file and if it changes it will:
 
 h1. Lua scripts
 
-This module uses Lua scripts to enhance its functionality. All Lua scripts exists in the *directory* specified by option @ir_lua_directory@ and must have an extension of @.lua@. The default path for @ir_lua_directory@ is: @/etc/openDHANA/ir/lua/@.
-
-h2. Advice
-
-* Keep your Lua scripts short and simple. If you find yourself writing long and complicated scripts, it might be time to write a new openDHANA module.
-* Keep each separate script in a @.lua@ file of its own.
+This module uses Lua scripts to enhance its functionality. All Lua scripts exists in the *directory* specified by option @scriptor_lua_directory@ and must have an extension of @.lua@. The default path for @ir_lua_directory@ is: @/etc/openDHANA/scriptor/lua/@.
 
 h2. Example
 
-Here is an example Lua script that will listen for messages on the @set_scene@ *internal_topic* which is defined i the @.mqttmap@ file. It will send IR commands to turn the power on and off, and to change the input channels of different equipment to route the picture an sound to the television set. 
+Here is an example Lua script that will monitor an external light sensor and switch scenes when it gets light or dark outside.
 
+@external_light_monitor.lua@
 ```lua
-function set_scene(scene)
-    if scene == "off" then
-        openDHANA_send_ir("standby", "Yamaha receiver")
-        openDHANA_send_ir("power off", "Samsung TV")
-       end
-    
-    if scene == "tv" then
-        openDHANA_send_ir("power on", "Yamaha receiver")
-        openDHANA_send_ir("hdmi1", "Yamaha receiver")
-        openDHANA_send_ir("power on", "Samsung TV")
-        openDHANA_send_ir("hdmi1", "Samsung TV")
-        end
-    
-    if scene == "ps3" then
-        openDHANA_send_ir("power on", "Yamaha receiver")
-        openDHANA_send_ir("hdmi4", "Yamaha receiver")
-        openDHANA_send_ir("power on", "Samsung TV")
-        openDHANA_send_ir("hdmi1", "Samsung TV")
-        end
-    
-    if scene == "ps2" then
-        openDHANA_send_ir("power on", "Yamaha receiver")
-        openDHANA_send_ir("av5", "Yamaha receiver")
-        openDHANA_send_ir("power on", "Samsung TV")
-        openDHANA_send_ir("hdmi1", "Samsung TV")
-        end
-    
-    if scene == "ps1" then
-        openDHANA_send_ir("power on", "Yamaha receiver")
-        openDHANA_send_ir("av6", "Yamaha receiver")
-        openDHANA_send_ir("power on", "Samsung TV")
-        openDHANA_send_ir("hdmi1", "Samsung TV")
-        end
-    
-    if scene == "atv" then
-        openDHANA_send_ir("power on", "Yamaha receiver")
-        openDHANA_send_ir("hdmi3", "Yamaha receiver")
-        openDHANA_send_ir("power on", "Samsung TV")
-        openDHANA_send_ir("hdmi1", "Samsung TV")
-        end
-    end
+-- External lights monitor
+
+active_scene = ""
+
+function scene_changed (scene)
+  active_scene = scene
+end
+
+function external_light_changed (lux)
+  -- If it's "day" and it gets dark, then switch to scene "evening"
+  if active_scene == "day" and tonumber(lux) <= 400 then
+    openDHANA_publish ("change_scene", "evening")
+  end
+
+  -- If it's "morning" and it gets light outside, then switch to scene "day"
+  if active_scene == "morning" and tonumber(lux) >= 300 then
+    openDHANA_publish ("change_scene", "day")
+  end
+end
 ```
 
-How does the function @set_scene@ get called? It's the @internal_topic@ of a subscribe line in the @.mqttmap@ file.
+Here is an example Lua script that set the lights in a room accordion to the scene that is active.
+
+@master_bedroom.lua@
+```lua
+-- The master bedroom
+
+function scene_changed (scene)
+  if scene == "morning" then
+    openDHANA_publish("change_master_bedroom", "99")
+    
+  elseif scene == "day" then
+    openDHANA_publish("change_master_bedroom", "0")
+    
+  elseif scene == "evening" then
+    openDHANA_publish("change_master_bedroom", "50")
+
+  elseif scene == "night" then
+    openDHANA_publish("change_master_bedroom", "0")
+
+  end
+end
+```
+
+Here is an example Lua script that set the lights in a hallway accordion to the scene that is active. There might be people walking in this hallway at night so we provide a subtle night light controlled by a motion sensor.
+
+@lower_inner_hallway.lua@
+```lua
+-- Lower inner hallway
+
+active_scene = ""
+
+function motion_in_lower_inner_hallway_detected (movement)
+
+  -- Turn on the night light if someone is moving in the hallway
+  if movement == "True" and active_scene == "night" then
+    openDHANA_publish("change_lower_inner_hallway", "20")
+  end
+
+  if movement == "False" and active_scene == "night" then
+    openDHANA_publish("change_lower_inner_hallway", "0")
+  end
+  
+end
+
+function scene_changed (scene)
+  active_scene = scene
+  
+  if scene == "morning" then
+    openDHANA_publish("change_lower_inner_hallway", "99")
+     
+  elseif scene == "day" then
+    openDHANA_publish("change_lower_inner_hallway", "0")
+    
+  elseif scene == "evening" then
+    openDHANA_publish("change_lower_inner_hallway", "50")
+ 
+  elseif scene == "night" then
+    openDHANA_publish("change_lower_inner_hallway", "0")
+ 
+  end
+end
+```
+
+How does this work? Here is an exterp  the @.mqttmap@ file.
 
 ```cfg
 subscribe mqtt_topic="sweden/stockholm/homecinema/scene" internal_topic="set_scene" qos=2
