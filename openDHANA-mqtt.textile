@@ -2,18 +2,7 @@
 
 h1. About
 
-The openDHANA-mqtt module lets you control "IR":http://en.wikipedia.org/wiki/Remote_control equipment from your MQTT network.
-
-It supports the following IR senders:
-
-* "Global Caché iTach":http://www.globalcache.com/products/itach/
-* … more to come.
-
-h2. Advice
-
-When you design your MQTT topics for controlling your IR equipment, think "high level". Don't create a MQTT topic for every button you have on your manual IR remotes, instead think scenes:
-* Create a MQTT topic for what you want to watch, television, DVD player, satellite box, Playstation etc. and let a Lua script figure out all the little nitty gritty details on which equipment should be set to what input.
-* If you have a lot off channels, create a MQTT topic for what channel you want to see, "Disney Channel", "Discover Channel", etc., and let the Lua script figure out what channel number on which box must be activated, and what inputs on which receiver must be selected.
+The openDHANA-mqtt module is the base module in the openDHANA series. It provides many of the basic and utility functions that the other openDHANA modules require, as well as the MQTT communication and the Lua scripting engine.
 
 h1. Configuration files
 
@@ -21,13 +10,14 @@ Empty lines and lines beginning with `#`, `;` or `//` in options and configurati
 
 h2. @.options@ file
 
-Default path: @/etc/openDHANA/ir/openDHANA-ir.options@
+The generic openDHANA options from the openDHANA-mqtt modules must be specified in each modules @.options@ file, there is no separate @.options@ file for the openDHANA-mqtt module.
 
-openDHANA-ir supports the normal openDHANA-mqtt options and adds the following options:
-
-|*@ir_devices_file@* | specifies the path to the file that defines your IR senders, and your IR controlled equipment.|
-| *@ir_ircommands_file@* | specifies the path to the file that contains the IR commands for your equipment.|
-| *@ir_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-ir module.|
+|. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+|*@mqtt_disable_clean_session@* | see the documentation for *"mosquitto_new":http://mosquitto.org/api/files/mosquitto-h.html#mosquitto_new* for the meaning of this option.| @true@ or @false@ | @false@ |
+| *@daemon@* | should the modules daemonize and run in the background.| @true@ or @false@ | @false@ |
+| *@mqtt_debug@* | display debug information related to openDHANA-mqtt.| @true@ or @false@ | @false@ |
+| *@mqtt_host@* | see the documentation for *"mosquitto_connect":http://mosquitto.org/api/files/mosquitto-h.html#mosquitto_connect* for the meaning of this option.| a string| @"localhost"@ |
+| *@mqtt_keepalive@* | see the documentation for *"mosquitto_connect":http://mosquitto.org/api/files/mosquitto-h.html#mosquitto_connect* for the meaning of this option.| an integer| @60@ |
 
 
 h2. @.mqttmap@ file
