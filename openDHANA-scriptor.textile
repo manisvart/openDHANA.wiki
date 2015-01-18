@@ -27,7 +27,7 @@ h2. @.mqttmap@ file
 
 The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/scriptor/openDHANA-scriptor.mqtt@.
 
-The valid options for the standard @.mqttmap@ file is documented here.
+The valid options for the standard @.mqttmap@ file is documented "here":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#mqttmap-file.
 
 h2. File monitor
 
