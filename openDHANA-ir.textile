@@ -25,9 +25,11 @@ Default path: @/etc/openDHANA/ir/openDHANA-ir.options@
 
 openDHANA-ir supports the normal "openDHANA-mqtt options":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#options-file and adds the following options:
 
-|*@ir_devices_file@* | specifies the path to the file that defines your IR senders, and your IR controlled equipment.|
-| *@ir_ircommands_file@* | specifies the path to the file that contains the IR commands for your equipment.|
-| *@ir_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-ir module.|
+|. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| *@mqtt_map_file@* | the path to the file containing the MQTT topics to internal topics map.| a string | @/etc/openDHANA/ir/openDHANA-ir.mqttmap@ |
+|*@ir_devices_file@* | specifies the path to the file that defines your IR senders, and your IR controlled equipment.| a string | _nothing_ |
+| *@ir_ircommands_file@* | specifies the path to the file that contains the IR commands for your equipment.| a string | _nothing_ |
+| *@ir_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-ir module.| a string | _nothing_ |
 
 
 h2. @.mqttmap@ file
@@ -57,26 +59,26 @@ Supported commands: @itach@, @device@.
 
 h2. @itach@ command
 
-| *@itach@* |\3. Configure an iTach device. Specify one configuration line for each iTach that is to be controlled by this module.
+| *@itach@* |\4. Configure an iTach device. Specify one configuration line for each iTach that is to be controlled by this module.
 Example:
 @itach name="upstairs" address="upstairs-itach-1.opendhana.se" port="4998"@ |
-| | *Keyword* | *Valid values* | *Description* |
-| | *@name@* | string | The descriptive name for your iTach. It must be the same as the *itach* option in the *device* command. |
-| | *@address@* | string | The host name or IP address for this iTach. |
-| | *@port@* | string | The TCP/IP port of the iTach. This is always @4998@. |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| | *@name@* | The descriptive name for your iTach. It must be the same as the *itach* option in the *device* command. | a string | _nothing_ |
+| | *@address@* | The host name or IP address for this iTach. | a string | _nothing_ |
+| | *@port@*  | The TCP/IP port of the iTach. This is always @4998@. | an integer | _nothing_ |
 
 
 
 h2. @device@ command
 
-| *@itach@* |\3. Configure a device that is to be controlled by this module. Specify one configuration line for each device to be controlled.
+| *@itach@* |\4. Configure a device that is to be controlled by this module. Specify one configuration line for each device to be controlled.
 Example:
 @device name="Yamaha receiver" itach="upstairs" ir_port="1:2" equipment="Yamaha RX-V767"@ |
-| | *Keyword* | *Valid values* | *Description* |
-| | *@name@* | string | The descriptive name for your equipment. It is used in the Lua scripts that sends the IR commands. |
-| | *@itach@* | string | The name of the iTach that should send the IR command to this device. It must be the same as one of the *name* fields in the *itach* command. |
-| | *@ir_port@* | @"1:1"@, @"1:2"@ or @"1:3"@ | The IR port on the iTach should send the IR command to the device. |
-| | *@equipment@* | string | The kind of equipment that this device is. It must match the *equipment* field in the *.ircommands* file. |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| | *@name@*  | The descriptive name for your equipment. It is used in the Lua scripts that sends the IR commands. | a string | _nothing_ |
+| | *@itach@*  | The name of the iTach that should send the IR command to this device. It must be the same as one of the *name* fields in the *itach* command. | a string | _nothing_ |
+| | *@ir_port@* |  The IR port on the iTach should send the IR command to the device. | @"1:1"@, @"1:2"@ or @"1:3"@ | _nothing_|
+| | *@equipment@*  | The kind of equipment that this device is. It must match the *equipment* field in the *.ircommands* file. | a string | _nothing_ |
 
 
 h2. File monitor
@@ -101,17 +103,17 @@ Supported commands: @ir_command@.
 
 h2. @ir_command@ command
 
-| *@ir_command@* |\3. Configure an IR command. Specify one configuration line for each IR command that is to be sent to your equipment by this module.
+| *@ir_command@* |\4. Configure an IR command. Specify one configuration line for each IR command that is to be sent to your equipment by this module.
 Example:
 @ir_command equipment="Yamaha RX-V767" command="power on" type=sendir ir="1,341,170,21,21,21,6..."@ |
-| | *Keyword* | *Valid values* | *Description* |
-| | *@equipment@* | string | The descriptive name for your equipment. It must be the same as the *equipment* option in *ir_devices_file*. |
-| | *@command@* | string | The name for this IR command. It is used in the Lua scripts that sends IR commands. |
-| | *@type@* | @hex@ or @sendir@ | The format of the IR command. The module  will automatically convert between the formats before sending it to the IR sender. |
-| | *@ir@* | string | The IR code in hex or sendir format.
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| | *@equipment@*  | The descriptive name for your equipment. It must be the same as the *equipment* option in *ir_devices_file*. | a string | _nothing_ |
+| | *@command@*  | The name for this IR command. It is used in the Lua scripts that sends IR commands. | a string | _nothing_ |
+| | *@type@* | The format of the IR command. The module  will automatically convert between the formats before sending it to the IR sender. |@hex@ or @sendir@ | _nothing_ |
+| | *@ir@*  | The IR code in hex or sendir format.
 Example:
 @ir="0000 006D 0000 0022 00AB 00AB 0015 003F 0015 …"@
-@ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,…"@ |
+@ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,…"@ | a string | _nothing_ |
 
 h2. File monitor
 
