@@ -1,0 +1,212 @@
+!https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png!
+
+h1. About
+
+The openDHANA-ozw module lets you control "Z-Wave":http://www.z-wave.com equipment from your MQTT network through the "OpenZWave" library. The list of "supported Z-Wave PC controllers":http://code.google.com/p/open-zwave/wiki/Controller_Compatibility_List.
+
+
+h2. Advice
+
+Z-Wave is a technology that takes time to learn and get comfortable with. Please take a tour through the Z-Wave pages.
+
+h1. Configuration files
+
+Empty lines and lines beginning with `#`, `;` or `//` in options and configuration files are ignored.
+
+h2. @.options@ file
+
+Default path: @/etc/openDHANA/ir/openDHANA-ozw.options@
+
+openDHANA-ozw supports the normal "openDHANA-mqtt options":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#options-file and adds the following options:
+
+|. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| *@mqtt_map_file@* | The path to the file containing the MQTT topics to internal topics map.| a string | @/etc/openDHANA/ozw/openDHANA-ozw.mqttmap@ |
+| *@ozw_port@* | The port that the Z-Wave PC controller is connected to. | a string | @"/dev/ttyUSB0"@ |
+| *@ozw_port_type@* | Specifies the type of port that @ozw_port@ is. | a string | _nothing_ |
+| *@ozw_debug@* | Display debug information related to openDHANA-ozw.| @true@ or @false@ | @false@ |
+| *@ozw_ignore_duplicate_messages@* | Ignore duplicate messages for the Z-Wave network. Read more on the Z-Wave pages. | @true@ or @false@ | @false@ |
+| *@ozw_message_gate@* | Don't send messages to the Z-Wave network until its initialization has reach a defined stage. Read more on the Z-Wave pages. | @none@, @awake_nodes@ or @all_nodes@ | @awake_nodes@ |
+| *@ozw_user_path@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | @"/etc/openDHANA/ozw/"@ |
+| *@ozw_config_path@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | @"/usr/local/etc/openzwave/"@ |
+| *@ozw_logging@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @false@ |
+| *@ozw_console_output@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @false@ |
+| *@ozw_console_output@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @false@ |
+| *@ozw_log_file_name@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | @"OZW_Log.txt"@ |
+| *@ozw_append_log_file@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @true@ |
+| *@ozw_save_log_level@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @0@ - @9@ | @0@ |
+| *@ozw_queue_log_level@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @0@ - @9@ | @0@ |
+| *@ozw_dump_trigger_level@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @0@ - @9@ | @0@ |
+| *@ozw_associate@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @true@ |
+| *@ozw_notify_transactions@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @false@ |
+| *@ozw_driver_max_attempts@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | an integer | @5@ |
+| *@ozw_save_configuration@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @true@ |
+| *@ozw_poll_interval@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | an integer | @600000@ |
+| *@ozw_interval_between_polls@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @true@ |
+| *@ozw_perform_return_routes@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | @true@ or @false@ | @true@ |
+| *@ozw_include@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | _nothing_ |
+| *@ozw_include@* | Read more about this "OpenZWave specific option":https://code.google.com/p/open-zwave/wiki/Config_Options. | a string | _nothing_ |
+
+
+
+h2. @.mqttmap@ file
+
+The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/ir/openDHANA-ir.mqtt@.
+
+The valid options for the standard @.mqttmap@ file is documented "here":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#mqttmap-file.
+
+h2. File monitor
+
+The module will monitor its @.mqttmap@ file and if it changes it will:
+
+# unsubscribe to the old MQTT topics
+# reread the file
+# subscribe to the new MQTT topics
+
+
+h2. @.devices@ file
+
+Contains the definitions of the IR senders and your IR equipment.
+
+Default path: @/etc/openDHANA/ir/openDHANA-ir.devices@
+
+Supported commands: @itach@, @device@.
+
+
+
+h2. @itach@ command
+
+| *@itach@* |\4. Configure an iTach device. Specify one configuration line for each iTach that is to be controlled by this module.
+Example:
+@itach name="upstairs" address="upstairs-itach-1.opendhana.se" port="4998"@ |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| | *@name@* | The descriptive name for your iTach. It must be the same as the *itach* option in the *device* command. | a string | _nothing_ |
+| | *@address@* | The host name or IP address for this iTach. | a string | _nothing_ |
+| | *@port@*  | The TCP/IP port of the iTach. This is always @4998@. | an integer | _nothing_ |
+
+
+
+h2. @device@ command
+
+| *@itach@* |\4. Configure a device that is to be controlled by this module. Specify one configuration line for each device to be controlled.
+Example:
+@device name="Yamaha receiver" itach="upstairs" ir_port="1:2" equipment="Yamaha RX-V767"@ |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| | *@name@*  | The descriptive name for your equipment. It is used in the Lua scripts that sends the IR commands. | a string | _nothing_ |
+| | *@itach@*  | The name of the iTach that should send the IR command to this device. It must be the same as one of the *name* fields in the *itach* command. | a string | _nothing_ |
+| | *@ir_port@* |  The IR port on the iTach should send the IR command to the device. | @"1:1"@, @"1:2"@ or @"1:3"@ | _nothing_|
+| | *@equipment@*  | The kind of equipment that this device is. It must match the *equipment* field in the *.ircommands* file. | a string | _nothing_ |
+
+
+h2. File monitor
+
+The module will monitor its @.devices@ file and if it changes it will:
+
+# disconnect the IR senders
+# reread the file
+# and reconnect the new IR senders
+
+
+h2. @.ircommands@ file
+
+Contains the IR commands that are sent to your IR equipment.
+
+Default path: @/etc/openDHANA/ir/openDHANA-ir.ircommands@
+
+
+Supported commands: @ir_command@.
+
+
+
+h2. @ir_command@ command
+
+| *@ir_command@* |\4. Configure an IR command. Specify one configuration line for each IR command that is to be sent to your equipment by this module.
+Example:
+@ir_command equipment="Yamaha RX-V767" command="power on" type=sendir ir="1,341,170,21,21,21,6..."@ |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+| | *@equipment@*  | The descriptive name for your equipment. It must be the same as the *equipment* option in *ir_devices_file*. | a string | _nothing_ |
+| | *@command@*  | The name for this IR command. It is used in the Lua scripts that sends IR commands. | a string | _nothing_ |
+| | *@type@* | The format of the IR command. The module  will automatically convert between the formats before sending it to the IR sender. |@hex@ or @sendir@ | _nothing_ |
+| | *@ir@*  | The IR code in hex or sendir format.
+Example:
+@ir="0000 006D 0000 0022 00AB 00AB 0015 003F 0015 …"@
+@ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,…"@ | a string | _nothing_ |
+
+h2. File monitor
+
+The module will monitor its @.ircommands@ file and if it changes it will:
+
+# reread the file
+# use the new IR codes when transmitting
+
+h1. Lua scripts
+
+This module uses Lua scripts to enhance its functionality. All Lua scripts exists in the *directory* specified by option @ir_lua_directory@ and must have an extension of @.lua@. The default path for @ir_lua_directory@ is: @/etc/openDHANA/ir/lua/@.
+
+h2. Advice
+
+* Keep your Lua scripts short and simple. If you find yourself writing long and complicated scripts, it might be time to write a new openDHANA module.
+* Keep each separate script in a @.lua@ file of its own.
+
+h2. Example
+
+Here is an example Lua script that will listen for messages on the @set_scene@ *internal_topic* which is defined i the @.mqttmap@ file. It will send IR commands to turn the power on and off, and to change the input channels of different equipment to route the picture an sound to the television set. 
+
+```lua
+function set_scene(scene)
+    if scene == "off" then
+        openDHANA_send_ir("standby", "Yamaha receiver")
+        openDHANA_send_ir("power off", "Samsung TV")
+       end
+    
+    if scene == "tv" then
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("hdmi1", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "ps3" then
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("hdmi4", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "ps2" then
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("av5", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "ps1" then
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("av6", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
+        end
+    
+    if scene == "atv" then
+        openDHANA_send_ir("power on", "Yamaha receiver")
+        openDHANA_send_ir("hdmi3", "Yamaha receiver")
+        openDHANA_send_ir("power on", "Samsung TV")
+        openDHANA_send_ir("hdmi1", "Samsung TV")
+        end
+    end
+```
+
+How does the function @set_scene@ get called? It's the @internal_topic@ of a subscribe line in the @.mqttmap@ file.
+
+```cfg
+subscribe mqtt_topic="sweden/stockholm/homecinema/scene" internal_topic="set_scene" qos=2
+```
+
+When a MQTT message is published to the @sweden/stockholm/homecinema/scene@ MQTT topic, the @set_scene@ function will be called by the module with the MQTT message as a parameter.
+
+h2. File monitor
+
+The module will monitor the @ir_lua_directory@ directory and if it changes it will:
+
+# start any new scripts
+# stop any deleted scripts
+# restart any modified scripts
