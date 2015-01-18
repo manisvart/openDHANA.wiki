@@ -26,9 +26,24 @@ The generic openDHANA options from the openDHANA-mqtt modules must be specified 
 
 h2. @.mqttmap@ file
 
-The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/ir/openDHANA-ir.mqtt@.
-
 The valid options for the standard @.mqttmap@ file is documented here.
+
+| *@publish@* |\4. Define a publish to the MQTT network. Specify one configuration line for each MQTT topic to publish to.
+Example:
+@publish mqtt_topic="sweden/stockholm/scene" internal_topic="change_scene" retain=true qos=2@ |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+|| *@mqtt_topic@* | The MQTT topic. | a string | _nothing_ |
+|| *@internal_topic@* | The internal topic, used internally in each module. | a string | _nothing_ |
+|| *@retain@* | Retain the massage in the MQTT broker after delivery. | @true@ or @false@ | _nothing_ |
+|| *@qos@* | Set the QOS(Quality of Service) of the message. | @0@, @1@, or @2@ | _nothing_ |
+
+| *@subscribe@* |\4. Define a publish to the MQTT network. Specify one configuration line for each MQTT topic to publish to.
+Example:
+@subscribe mqtt_topic="sweden/stockholm/scene" internal_topic="scene_changed" qos=2@ |
+||. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
+|| *@mqtt_topic@* | The MQTT topic. | a string | _nothing_ |
+|| *@internal_topic@* | The internal topic, used internally in each module. | a string | _nothing_ |
+|| *@qos@* | Set the QOS(Quality of Service) of the message. | @0@, @1@, or @2@ | _nothing_ |
 
 h2. File monitor
 
