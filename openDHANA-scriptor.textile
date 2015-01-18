@@ -137,31 +137,18 @@ How does this work? Here is an excerpt the @.mqttmap@ file.
 …
 
 # Scene
-publish mqtt_topic="sweden/strangnas/scene" internal_topic="change_scene" retain=true qos=2
-subscribe mqtt_topic="sweden/strangnas/scene" internal_topic="scene_changed" qos=2
+publish mqtt_topic="sweden/stockholm/scene" internal_topic="change_scene" retain=true qos=2
+subscribe mqtt_topic="sweden/stockholm/scene" internal_topic="scene_changed" qos=2
 
 # External light
-subscribe mqtt_topic="sweden/strangnas/garage/sensor/light" internal_topic="external_light_changed" qos=2
-
-# Kitchen
-publish mqtt_topic="sweden/strangnas/mainHouse/floor-1/kitchen/kitchenTable/lights/north/tableLamp/setLevel" internal_topic="change
-_kitchen_table_north" qos=2 retain=false
-publish mqtt_topic="sweden/strangnas/mainHouse/floor-1/kitchen/kitchenTable/lights/west/tableLamp/setLevel" internal_topic="change_
-kitchen_table_west" qos=2 retain=false
-
-# Lower outer hallway
-publish mqtt_topic="sweden/strangnas/mainHouse/floor-1/outerHallway/lights/east/tableLamp/setLevel" internal_topic="change_lower_ou
-ter_hallway" qos=2 retain=false
+subscribe mqtt_topic="sweden/stockholm/garage/sensor/light" internal_topic="external_light_changed" qos=2
 
 # Lower inner hallway
-publish mqtt_topic="sweden/strangnas/mainHouse/floor-1/innerHallway/lights/south/tableLamp/setLevel" internal_topic="change_lower_i
-nner_hallway" qos=2 retain=false
-subscribe mqtt_topic="sweden/strangnas/mainHouse/floor-1/innerHallway/sensor/motion" internal_topic="motion_in_lower_inner_hallway_
-detected" qos=2
+publish mqtt_topic="sweden/stockholm/main_house/floor-1/inner_hallway/lights/south/table_lamp/set_level" internal_topic="change_lower_inner_hallway" qos=2 retain=false
+subscribe mqtt_topic="sweden/stockholm/main_house/floor-1/inner_hallway/sensor/motion" internal_topic="motion_in_lower_inner_hallway_detected" qos=2
 
 # Master bedroom
-publish mqtt_topic="sweden/strangnas/mainHouse/floor-1/masterBedroom/lights/east/windowLamp/setLevel" internal_topic="change_master
-_bedroom" qos=2 retain=false
+publish mqtt_topic="sweden/stockholm/main_house/floor-1/master_bedroom/lights/east/window_lamp/set_level" internal_topic="change_master_bedroom" qos=2 retain=false
 
 …
 
