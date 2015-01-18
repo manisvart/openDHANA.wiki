@@ -13,90 +13,21 @@ h1. Configuration files
 
 Empty lines and lines beginning with `#`, `;` or `//` in options and configuration files are ignored.
 
-h2. @.options@ file
+openDHANA-scriptor doesn't have any specific configuration files apart from the standard @.mqttmap@ file.
 
-Default path: @/etc/openDHANA/ir/openDHANA-ir.options@
+h2. @.mqttmap@ file
 
-openDHANA-ir supports the normal openDHANA-mqtt options and adds the following options:
+The default path for the standard @.mqttmap@ file is: @/etc/openDHANA/scriptor/openDHANA-scriptor.mqtt@.
 
-|*@ir_devices_file@* | specifies the path to the file that defines your IR senders, and your IR controlled equipment.|
-| *@ir_ircommands_file@* | specifies the path to the file that contains the IR commands for your equipment.|
-| *@ir_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-ir module.|
-
-h2. @.devices@ file
-
-Contains the definitions of the IR senders and your IR equipment.
-
-Default path: @/etc/openDHANA/ir/openDHANA-ir.devices@
-
-Supported commands: @itach@, @device@.
-
-
-
-h2. @itach@ command
-
-| *@itach@* |\3. Configure an iTach device. Specify one configuration line for each iTach that is to be controlled by this module.
-Example:
-@itach name="upstairs" address="upstairs-itach-1.opendhana.se" port="4998"@ |
-| | *Keyword* | *Valid values* | *Description* |
-| | *@name@* | string | The descriptive name for your iTach. It must be the same as the *itach* option in the *device* command. |
-| | *@address@* | string | The host name or IP address for this iTach. |
-| | *@port@* | string | The TCP/IP port of the iTach. This is always @4998@. |
-
-
-
-h2. @device@ command
-
-| *@itach@* |\3. Configure a device that is to be controlled by this module. Specify one configuration line for each device to be controlled.
-Example:
-@device name="Yamaha receiver" itach="upstairs" ir_port="1:2" equipment="Yamaha RX-V767"@ |
-| | *Keyword* | *Valid values* | *Description* |
-| | *@name@* | string | The descriptive name for your equipment. It is used in the Lua scripts that sends the IR commands. |
-| | *@itach@* | string | The name of the iTach that should send the IR command to this device. It must be the same as one of the *name* fields in the *itach* command. |
-| | *@ir_port@* | @"1:1"@, @"1:2"@ or @"1:3"@ | The IR port on the iTach should send the IR command to the device. |
-| | *@equipment@* | string | The kind of equipment that this device is. It must match the *equipment* field in the *.ircommands* file. |
-
+The valid options for the standard @.mqttmap@ file is documented here.
 
 h2. File monitor
 
-The module will monitor its @.devices@ file and if it changes it will:
+The module will monitor its @.mqttmap@ file and if it changes it will:
 
-# disconnect the IR senders
+# unsubscribe to the old MQTT topics
 # reread the file
-# and reconnect the new IR senders
-
-
-h2. @.ircommands@ file
-
-Contains the IR commands that are sent to your IR equipment.
-
-Default path: @/etc/openDHANA/ir/openDHANA-ir.ircommands@
-
-
-Supported commands: @ir_command@.
-
-
-
-h2. @ir_command@ command
-
-| *@ir_command@* |\3. Configure an IR command. Specify one configuration line for each IR command that is to be sent to your equipment by this module.
-Example:
-@ir_command equipment="Yamaha RX-V767" command="power on" type=sendir ir="1,341,170,21,21,21,6..."@ |
-| | *Keyword* | *Valid values* | *Description* |
-| | *@equipment@* | string | The descriptive name for your equipment. It must be the same as the *equipment* option in *ir_devices_file*. |
-| | *@command@* | string | The name for this IR command. It is used in the Lua scripts that sends IR commands. |
-| | *@type@* | @hex@ or @sendir@ | The format of the IR command. The module  will automatically convert between the formats before sending it to the IR sender. |
-| | *@ir@* | string | The IR code in hex or sendir format.
-Example:
-@ir="0000 006D 0000 0022 00AB 00AB 0015 003F 0015 …"@
-@ir="1,341,172,21,64,21,64,21,64,21,21,21,21,2,…"@ |
-
-h2. File monitor
-
-The module will monitor its @.ircommands@ file and if it changes it will:
-
-# reread the file
-# use the new IR codes when transmitting
+# subscribe to the new MQTT topics
 
 h1. Lua scripts
 
