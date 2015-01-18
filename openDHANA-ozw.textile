@@ -20,7 +20,7 @@ Default path: @/etc/openDHANA/ir/openDHANA-ozw.options@
 openDHANA-ozw supports the normal "openDHANA-mqtt options":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#options-file and adds the following options:
 
 |. *Keyword* |. *Description* |. *Valid values* |. *Default value* |
-| *@mqtt_map_file@* | The path to the file containing the MQTT topics to internal topics map.| a string | @/etc/openDHANA/ozw/openDHANA-ozw.mqttmap@ |
+| *@mqtt_map_file@* | The path to the file containing the MQTT topics to internal topics map.| a string | @"/etc/openDHANA/ozw/openDHANA-ozw.mqttmap"@ |
 | *@ozw_port@* | The port that the Z-Wave PC controller is connected to. | a string | @"/dev/ttyUSB0"@ |
 | *@ozw_port_type@* | Specifies the type of port that @ozw_port@ is. | a string | _nothing_ |
 | *@ozw_debug@* | Display debug information related to openDHANA-ozw.| @true@ or @false@ | @false@ |
