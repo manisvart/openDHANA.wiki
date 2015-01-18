@@ -19,7 +19,7 @@ h2. @.options@ file
 
 Default path: @/etc/openDHANA/scriptor/openDHANA-scriptor.options@
 
-openDHANA-ir supports the normal openDHANA-mqtt options and adds the following options:
+openDHANA-ir supports the normal "openDHANA-mqtt options":https://github.com/manisvart/openDHANA/wiki/openDHANA-mqtt#options-file and adds the following options:
 
 | *@scriptor_lua_directory@* | specifies the path to the *directory* that contains your Lua scripts for the openDHANA-scriptor module.|
 
