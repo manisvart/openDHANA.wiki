@@ -2,6 +2,13 @@ h1. Installing
 
 Before you download and install there are some prerequisites that you need to handle.
 
+h2. Required software
+
+You need a MQTT broker that the modules can connect to. If you don't have one running in your network you can use "the Mosquitto MQTT broker":http://mosquitto.org/documentation/ that comes with the installation below, or you can use another MQTT broker:
+
+* "HiveMQ":http://www.hivemq.com
+* ...
+
 h2. Required libraries
 
 openDHANA is only distributed as source. This means that you have to compile it yourself.
@@ -109,4 +116,3 @@ make install
 ```
 
 Now you need to configure your modules.
-
