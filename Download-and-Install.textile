@@ -1,0 +1,112 @@
+h1. Installing
+
+Before you download and install there are some prerequisites that you need to handle.
+
+h2. Required libraries
+
+openDHANA is only distributed as source. This means that you have to compile it yourself.
+It is also dependents on a number of libraries which need to be downloaded and compiled.
+
+These are the instructions for compiling on Ubuntu and on "Raspbian":http://www.raspbian.org ("Raspberry Pi":http://www.raspberrypi.org).
+
+h2. Development tools
+
+Make sure that the required development tools are installed:
+
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+
+sudo apt-get -y install build-essential
+sudo apt-get -y install subversion
+sudo apt-get -y install git
+sudo apt-get -y install curl
+sudo apt-get -y install cmake
+```
+
+ Create a directory where you will download all the source code:
+
+```bash
+mkdir install
+cd install
+```
+
+h2. OpenZWave
+
+To find out which is the latest stable version, visit the "OpenZWave Downloads and Distribution Repositories":http://old.openzwave.com/downloads/.
+
+Get the latest stable version
+
+```bash
+sudo apt-get -y install libudev-dev
+
+curl -O http://old.openzwave.com/downloads/openzwave-1.2.919.tar.gz
+tar xzf openzwave-1.2.919.tar.gz
+
+cd openzwave-1.2.919
+make
+sudo make install
+cd ..
+```
+
+h2. Mosquitto
+
+```bash
+sudo apt-get -y install libssl-dev
+sudo apt-get -y install libc-ares-dev
+sudo apt-get -y install xsltproc
+sudo apt-get -y install docbook-xsl
+git clone http://git.eclipse.org/gitroot/mosquitto/org.eclipse.mosquitto.git
+cd org.eclipse.mosquitto/
+make
+sudo make install
+cd ..
+```
+
+h2. Lua
+
+```bash
+sudo apt-get -y install libreadline-dev
+curl -R -O http://www.lua.org/ftp/lua-5.3.0.tar.gz
+tar zxf lua-5.3.0.tar.gz
+cd lua-5.3.0
+make linux test
+sudo make install
+cd ..
+```
+
+h2. libwebsockets
+
+```bash
+git clone git://git.libwebsockets.org/libwebsockets
+cd libwebsockets
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+cd ../..
+```
+
+h2. Library cache
+
+Update the library cache:
+
+```bash
+sudo /sbin/ldconfig
+```
+
+h2. openDHANA
+
+And finally:
+
+```bash
+git clone https://github.com/manisvart/openDHANA.git
+
+cd openDHANA
+make
+make install
+```
+
+Now you need to configure your modules.
+
