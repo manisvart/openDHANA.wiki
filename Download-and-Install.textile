@@ -1,3 +1,5 @@
+!https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png!
+
 h1. Installing
 
 Before you download and install there are some prerequisites that you need to handle.
@@ -115,4 +117,4 @@ make
 make install
 ```
 
-Now you need to configure your modules.
+Now you need to "configure":https://github.com/manisvart/openDHANA/wiki/Configuration your modules.
