@@ -1,0 +1,67 @@
+!https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png!
+
+h1. Planning
+
+You need to think about how you will organize your MQTT topic tree. You can go shallow:
+```text
+diningHall/window_lamp/set_level
+```
+
+or you can go deep:
+```text
+sweden/stockholm/main_house/floor-1/dining_hall/lights/south/window_lamp/set_level
+```
+
+Here are some links to get you going:
+
+* "Device to Cloud: MQTT and the power of topic notation":http://www.embedded.com/electronics-blogs/embedded-cloud-talkers/4397229/Device-to-Cloud--
+* "MQTT topic naming convention":http://tinkerman.eldiariblau.net/tag/mqtt/page/2/
+
+_Take your time when you plan your MQTT topic structure! It will be with you for a long time and it is a lot of work to change it later._
+
+h2. Options
+
+Each <b>open</b>DHANA module has a number of options that are read at the startup of the module.
+Options can be specified on the command line or in an `.options` file. Options given on the command line overrides options from the @.options@ file.
+
+The evaluation order of options are:
+
+# Default values
+# From the @.options@ file
+# From the command line
+
+Here is an example of an `.options` file:
+```cfg
+mqtt_map_file="/etc/openDHANA/scriptor/openDHANA-scriptor.mqttmap"
+mqtt_log_file="/var/log/openDHANA/openDHANA-scriptor.log"
+scriptor_lua_directory="/etc/openDHANA/scriptor/lua/"
+daemon=true
+mqtt_debug=true
+```
+
+The @.options@ files will, by default, be installed under @/etc/openDHANA/<module>/openDHANA-<module>.options@
+
+h2. Internal topics
+
+All <b>open</b>DHANA modules have a @.mqttmap@ file. In this file you configure which MQTT topics you will subscribe to and which MQTT topics you will publish to. You should take care when you subscribe and publish to the same MQTT topic. It is easy to create unintended loops.
+
+All MQTT topics are mapped into an internal topic that is used in the module. In some modules the internal topic is just a descriptive name and in others it must conform to certain structures. Check the modules documentation for its requirements.
+
+A subscribe line in a @.mqttmap@ file looks something like this:
+```cfg
+subscribe mqtt_topic="sweden/stockholm/main_house/floor-1/dining_hall/lights/south/window_lamp/set_level" internal_topic="dining_hall_lamp_changed" qos=2
+```
+
+A publish line in a @.mqttmap@ file looks something like this:
+```cfg
+publish mqtt_topic="sweden/stockholm/main_house/floor-1/dining_hall/lights/south/window_lamp" internal_topic="change_dining_hall_lamp" qos=2 retain=false
+```
+ 
+The @.mqttmap@ files will, by default, be installed under @/etc/openDHANA/<module>/openDHANA-<module>.mqttmap@
+
+The module will monitor its @.mqttmap@ file and if it changes it will:
+
+1. unsubscribe to the old topics
+1. reread the file
+1. and finally subscribe to the new topics
+
