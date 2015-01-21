@@ -19,6 +19,10 @@ Here are some links to get you going:
 
 _Take your time when you plan your MQTT topic structure! It will be with you for a long time and it is a lot of work to change it later._
 
+h2. Changing the configuration
+
+When you change the configuration of a module it is often best to run the module in the foreground to verify that the new configuration works. You do this by setting @daemon=false@ and commenting out your @mqtt_log_file@ statement in the @.options@ file.
+
 h2. Options
 
 Each <b>open</b>DHANA module has a number of options that are read at the startup of the module.
@@ -64,4 +68,3 @@ The module will monitor its @.mqttmap@ file and if it changes it will:
 1. unsubscribe to the old topics
 1. reread the file
 1. and finally subscribe to the new topics
-
