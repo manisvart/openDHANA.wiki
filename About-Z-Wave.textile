@@ -5,8 +5,10 @@ I'm no expert on Z-Wave, but this what I've learned so far. Please correct me if
 * Z-Wave is a radio based network with an range about 30 meters (100 feet). Walls and other obstructions will lower this range.
 * Z-Wave equipment who can't talk directly to the controller will talk to other Z-Wave devices who will route messages to the controller. This will slow down the message delivery to "routed" nodes.
 * When the Z-Wave is starting up or performing a "network heal", almost all its capacity will be devoted to that, and message delivery will be *very* slow. openDHANA has a "message gate" functionality to hold back and queue messages until the network is initialized.
-* In larger Z-Wave networks a "network heal" or using the @ozw_perform_return_routes@ at startup can take a "long time":http://wiki.micasaverde.com/index.php/ZWave_Debugging.
 * When you install new nodes. Start them an associate the to the controller in there final place. Don't move devices around. They'll lose track of their neighbors.
+* In larger Z-Wave networks a "network heal" or using the @ozw_perform_return_routes@ at startup can take a "long time":http://wiki.micasaverde.com/index.php/ZWave_Debugging:
+
+bq. As part of the Heal/Repair process, each Z-Wave node is asked to discover all its neighbors. This is a standard Z-Wave function and is built into the Z-Wave module and is performed the same way on all Z-Wave controllers. The problem is that the amount of time it takes the Z-Wave network to perform this function grows exponentially based on the number of Z-Wave nodes. So in a really large Z-Wave network, with say 150 nodes, it can take more than 10 minutes per node to do the discovery, which means the heal process can take days. And during the Z-Wave node discovery the entire Z-Wave network is unavailable.
 
 h2. Mitigate
 
@@ -19,10 +21,11 @@ h3. The message gate
 The Z-Wave stacks startup consist of a number of state. openDHANA will consider the following states:
 
 |. *openDHANA state name* |. *Description of the state* |
-| @none@ | Startup of the module and until the OpenZWave driver is initialized and it starts to communicate with the Z-Wave network. |
-| @driver_ready@ | The driver is initialize but the OpenZWave stack is still polling the Z-Wave network.|
-| @awake_nodes@ ||
-| @all_nodes@ ||
+| @none@ | Startup of the module and until the OpenZWave driver is initialized and it starts to communicate with the Z-Wave network. No messages from the MQTT network will be allowed to enter the Z-Wave netork. The messages will be queued and later released at the selected message gate level. |
+| @driver_ready@ | The driver is initialize but the OpenZWave stack is still polling the Z-Wave network. This corresponds to the OpenZWave state *DriverReady*. |
+| @awake_nodes@ | All the awake (usually the non battery powered devices) has been polled. This corresponds to the OpeZWave state *AwakeNodesQueried*. |
+| @all_nodes@ | All nodes, including the battery powered devices, has been polled. The OpenZWave stack has two states, *AllNodesQueried* and *AllNodesQueriedSomeDead*, both will be maped to this openDHANA state. |
+
 
 
 h3. Duplicate message detection and deletion
