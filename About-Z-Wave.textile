@@ -22,10 +22,11 @@ The Z-Wave stacks startup consist of a number of state. openDHANA will consider 
 
 |. *openDHANA state name* |. *Description of the state* |
 | @none@ | Startup of the module and until the OpenZWave driver is initialized and it starts to communicate with the Z-Wave network. No messages from the MQTT network will be allowed to enter the Z-Wave netork. The messages will be queued and later released at the selected message gate level. |
-| @driver_ready@ | The driver is initialize but the OpenZWave stack is still polling the Z-Wave network. This corresponds to the OpenZWave state *DriverReady*. |
-| @awake_nodes@ | All the awake (usually the non battery powered devices) has been polled. This corresponds to the OpeZWave state *AwakeNodesQueried*. |
-| @all_nodes@ | All nodes, including the battery powered devices, has been polled. The OpenZWave stack has two states, *AllNodesQueried* and *AllNodesQueriedSomeDead*, both will be maped to this openDHANA state. |
+| @driver_ready@ | The driver is initialize but the OpenZWave stack is still querying the Z-Wave network. This corresponds to the OpenZWave state *DriverReady*. |
+| @awake_nodes@ | All the awake (usually the non battery powered devices) has been queried. This corresponds to the OpeZWave state *AwakeNodesQueried*. |
+| @all_nodes@ | All nodes, including the battery powered devices, has been queried. The OpenZWave stack has two states, *AllNodesQueried* and *AllNodesQueriedSomeDead*, both will be maped to this openDHANA state. |
 
+|. *Message gate state* |. *Description of the gate* |
 
 
 h3. Duplicate message detection and deletion
