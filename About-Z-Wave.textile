@@ -33,5 +33,13 @@ The Z-Wave stacks startup consist of a number of state. openDHANA will consider 
 
 h3. Duplicate message detection and deletion
 
+openDHANA has a mechanism to ease the strain on the Z-Wave network by eliminating duplicate message from the MQTT network. This can occur in a number of situations:
+
+* An impatience user taps the same button multiple times which may trigger many MQTT messages.
+* A module is restarted and resends MQTT messages that is already set.
+* ... 
+
 h3. Split your Z-Wave network
+
+If you have a Z-Wave network that is to big or you have problems with the radio signal strength to peripheral Z-Wave nodes, then you can split your Z-Wave network into smaller networks. The distributed openDHANA architecture makes this less painful than it otherwise would be.
 
