@@ -27,8 +27,9 @@ The Z-Wave stacks startup consist of a number of state. openDHANA will consider 
 | @all_nodes@ | All nodes, including the battery powered devices, has been queried. The OpenZWave stack has two states, *AllNodesQueried* and *AllNodesQueriedSomeDead*, both will be maped to this openDHANA state. |
 
 |. *Message gate state* |. *Description of the gate* |
-| @none@ | Message will be held back and queued until the OpenZWave stack reaches the @driver_ready@ state. |
-
+| @none@ | Message from the MQTT network will be held back and queued until the OpenZWave stack reaches the @driver_ready@ state. |
+| @awake_nodes@ | Message from the MQTT network will be held back and queued until the OpenZWave stack reaches the @awake_nodes@ state. |
+| @all_nodes@ | Message from the MQTT network will be held back and queued until the OpenZWave stack reaches the @all_nodes@ state. |
 
 h3. Duplicate message detection and deletion
 
