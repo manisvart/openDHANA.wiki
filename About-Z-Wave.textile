@@ -33,4 +33,5 @@ The Z-Wave stacks startup consist of a number of state. openDHANA will consider 
 
 h3. Duplicate message detection and deletion
 
+h3. Split your Z-Wave network
 
