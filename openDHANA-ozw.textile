@@ -2,7 +2,7 @@
 
 h1. About
 
-The openDHANA-ozw module lets you control "Z-Wave":http://www.z-wave.com equipment from your MQTT network through the "OpenZWave" library. The list of "supported Z-Wave PC controllers":http://code.google.com/p/open-zwave/wiki/Controller_Compatibility_List.
+The openDHANA-ozw module lets you control "Z-Wave":http://www.z-wave.com equipment from your MQTT network through the "OpenZWave":http://openzwave.com library. This is the list of "supported Z-Wave PC controllers":http://code.google.com/p/open-zwave/wiki/Controller_Compatibility_List.
 
 
 h2. Advice
