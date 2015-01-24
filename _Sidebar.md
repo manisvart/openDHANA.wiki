@@ -13,4 +13,6 @@
     * **open**DHANA-logger
     * **open**DHANA-serial
     * …
+* Tips
+    * [About Z-Wave](https://github.com/manisvart/openDHANA/wiki/About-Z-Wave)
 * Create your own **open**DHANA modules
