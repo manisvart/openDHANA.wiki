@@ -41,5 +41,4 @@ openDHANA has a mechanism to ease the strain on the Z-Wave network by eliminatin
 
 h3. Split your Z-Wave network
 
-If you have a Z-Wave network that is to big or you have problems with the radio signal strength to peripheral Z-Wave nodes, then you can split your Z-Wave network into smaller networks. The distributed openDHANA architecture makes this less painful than it otherwise would be.
-
+If you have a Z-Wave network that is to big or you have problems with the radio signal strength to peripheral Z-Wave nodes, then you can split your Z-Wave network into smaller networks. The "distributed openDHANA architecture":https://github.com/manisvart/openDHANA/wiki/openDHANA-architecture makes this less painful than it otherwise would be.
