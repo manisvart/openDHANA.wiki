@@ -45,6 +45,6 @@ In this scenario we keep a MQTT broker close to the modules in each node and rel
 
 Examples:
 
-* "Bridge":https://github.com/owntracks/owntracks/wiki/Bridge
+* "OwnTracks, Bridge":https://github.com/owntracks/owntracks/wiki/Bridge
 * …
 
