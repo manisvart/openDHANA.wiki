@@ -1,0 +1,50 @@
+!https://cloud.githubusercontent.com/assets/9981362/5788574/bbf5c2aa-9e3e-11e4-982b-714a903257c6.png!
+
+h1. Architecture
+
+
+The architecture of openDHANA is based on modules doing specific task, but interconnected they create a large system.
+
+The communication between the openDHANA modules are done through the "MQTT":http://mqtt.org protocol on top of TCP/IP.
+
+Since TCP/IP can be used on every conceivable communications link from mobile 3G connections, satellite link, through broadband connections up to optical fiber links, and through  "VPN":http://en.wikipedia.org/wiki/Virtual_private_network, there is a very high probability that your openDHANA modules can talk to each other wherever they are in the world.
+
+Each openDHANA module usually have two "sides" or two "legs". One side is the MQTT side where it talks to other modules and other MQTT compatible systems. The other side is usually very hardware specific, such as serial devices, Z-Wave networks, "IR":http://en.wikipedia.org/wiki/Remote_control controlled home cinema equipment and so on.
+
+
+!https://cloud.githubusercontent.com/assets/9981362/5788804/e7566aa0-9e4b-11e4-8a34-b70663a20bf1.png!
+
+In the picture above we have two sites connected via VPN, the main house and your summer house.
+* You can control lights, and get information from different motion, light and heating sensors in your Z-Wave network.
+* You can turn on the heat in your summer house before departure from your main house with the openDHANA-ozw module in the summer house.
+* You can control your home cinema and other A/V equipment in your home with the openDHANA-ir modules.
+* The openDHANA-scriptor module will run scripts that turn on the lights at dusk, turns them off at bed
+time and wakes you up in the morning with music. It's only the imagination that sets the limit.
+* To get a nice GUI we'll use the openDHANA-visual module, both to present information and to get a nice, touch based, control system.
+* The openDHANA-serial can control A/V switches, projectors and other equipment controllable through a serial interface.  
+* The openDHANA-logger module will log values and graph it.
+* Future openDHANA modules will be able to control more equipment and systems.
+* … and don't forget, you can connect other MQTT based systems to openDHANA.
+
+h1. The MQTT broker and availability
+
+openDHANA depends on an working MQTT broker. There are a few choices for a broker with higher availability.
+
+h2. A high availability MQTT broker
+
+In this scenario the MQTT broker has mechanisms for high availability (HA) and is clustered in some manner.
+
+!https://cloud.githubusercontent.com/assets/9981362/5888155/d0d0338e-a3f4-11e4-8182-9a53d94f3864.png!
+
+  
+h2. Distributed MQTT brokers
+
+In this scenario we keep a MQTT broker close to the modules in each node and rely on the MQTT brokers bridging with each other to exchange MQTT messages with each other.
+
+!https://cloud.githubusercontent.com/assets/9981362/5888157/d9781416-a3f4-11e4-8d7e-b66aa98e9b43.png!
+
+Examples:
+
+* "Bridge":https://github.com/owntracks/owntracks/wiki/Bridge
+* …
+
