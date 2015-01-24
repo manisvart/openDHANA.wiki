@@ -39,7 +39,7 @@ In this scenario the MQTT broker has mechanisms for high availability (HA) and i
   
 h2. Distributed MQTT brokers
 
-In this scenario we keep a MQTT broker close to the modules in each node and rely on the MQTT brokers bridging with each other to exchange MQTT messages with each other.
+In this scenario we keep a MQTT broker close to the modules in each node and rely on the MQTT brokers bridging with each other to exchange MQTT messages.
 
 !https://cloud.githubusercontent.com/assets/9981362/5888157/d9781416-a3f4-11e4-8d7e-b66aa98e9b43.png!
 
