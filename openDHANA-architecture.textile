@@ -38,6 +38,7 @@ In this scenario the MQTT broker has mechanisms for high availability (HA) and i
 
 Examples:
 * "HiveMQ":http://www.hivemq.com/docs/hivemq/2.2.0/#cluster-chapter
+* "RabbitMQ":https://www.rabbitmq.com/mqtt.html
 * ...
   
 h2. Distributed MQTT brokers
