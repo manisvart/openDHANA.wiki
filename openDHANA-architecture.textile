@@ -36,6 +36,9 @@ In this scenario the MQTT broker has mechanisms for high availability (HA) and i
 
 !https://cloud.githubusercontent.com/assets/9981362/5888155/d0d0338e-a3f4-11e4-8182-9a53d94f3864.png!
 
+Examples:
+* "HiveMQ":http://www.hivemq.com/features/
+* ...
   
 h2. Distributed MQTT brokers
 
@@ -47,4 +50,3 @@ Examples:
 
 * "OwnTracks, Bridge":https://github.com/owntracks/owntracks/wiki/Bridge
 * …
-
