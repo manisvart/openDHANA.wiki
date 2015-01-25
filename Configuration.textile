@@ -65,6 +65,6 @@ The @.mqttmap@ files will, by default, be installed under @/etc/openDHANA/<modul
 
 The module will monitor its @.mqttmap@ file and if it changes it will:
 
-1. unsubscribe to the old topics
-1. reread the file
-1. and finally subscribe to the new topics
+# unsubscribe to the old topics
+# reread the file
+# and finally subscribe to the new topics
