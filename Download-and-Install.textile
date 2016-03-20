@@ -61,12 +61,13 @@ cd ..
 h2. Mosquitto
 
 ```bash
+sudo apt-get -y install ​uuid-dev
 sudo apt-get -y install libssl-dev
 sudo apt-get -y install libc-ares-dev
 sudo apt-get -y install xsltproc
 sudo apt-get -y install docbook-xsl
-git clone http://git.eclipse.org/gitroot/mosquitto/org.eclipse.mosquitto.git
-cd org.eclipse.mosquitto/
+git clone ​https://github.com/eclipse/mosquitto.git
+cd mosquitto
 make
 sudo make install
 cd ..
