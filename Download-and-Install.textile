@@ -70,6 +70,11 @@ git clone ​https://github.com/eclipse/mosquitto.git
 cd mosquitto
 make
 sudo make install
+sudo useradd -r -m -d /var/lib/mosquitto -s /usr/sbin/nologin -g nogroup mosquitto
+wget https://gist.github.com/Dan-in-CA/2ad1c87764e27ec84990/raw
+mv raw /etc/init.d/mosquitto
+chmod +x /etc/init.d/mosquitto
+update-rc.d mosquitto defaults
 cd ..
 ```
 
