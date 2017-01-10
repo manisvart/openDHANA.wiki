@@ -2,6 +2,8 @@
 
 Welcome to the **open**DHANA wiki!
 
+(This information is for openDHANA 0.1. A new version 0.3 is in the works)
+
 **open**DHANA is an open system for home automation and home cinema control.
 
 The acronym stands for:
